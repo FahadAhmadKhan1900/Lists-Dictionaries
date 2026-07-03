@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Dictionaries and Sets Interactive Practice</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+
+    header {
+      background: #1f3b57;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 16px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+
+    section {
+      background: white;
+      border: 1px solid #d6dde7;
+      margin-bottom: 22px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #1f3b57;
+      border-bottom: 2px solid #d6dde7;
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      margin-top: 18px;
+      color: #263f5c;
+    }
+
+    .question {
+      border: 1px solid #d6dde7;
+      padding: 14px;
+      margin: 14px 0;
+      background: #fafcff;
+    }
+
+    .question-number {
+      font-weight: bold;
+      color: #1f3b57;
+      margin-bottom: 8px;
+    }
+
+    code, pre {
+      background: #eef2f7;
+      padding: 3px 5px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+    }
+
+    pre {
+      padding: 12px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    input[type="text"], select {
+      padding: 8px;
+      font-size: 15px;
+      border: 1px solid #9aa8b8;
+      width: 260px;
+      max-width: 95%;
+      margin-top: 6px;
+    }
+
+    .small-input {
+      width: 140px;
+    }
+
+    button {
+      background: #1f3b57;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 6px 6px 6px 0;
+    }
+
+    button:hover {
+      background: #2e557a;
+    }
+
+    .result {
+      margin-top: 8px;
+      font-weight: bold;
+      padding: 8px;
+      display: none;
+    }
+
+    .correct {
+      background: #d8f3dc;
+      border-left: 6px solid #2d8a42;
+      color: #14532d;
+    }
+
+    .wrong {
+      background: #ffe0e0;
+      border-left: 6px solid #c92a2a;
+      color: #7f1d1d;
+    }
+
+    .unanswered {
+      background: #fff4cc;
+      border-left: 6px solid #cc8f00;
+      color: #5f4300;
+    }
+
+    .score-box {
+      background: #fff;
+      border: 2px solid #1f3b57;
+      padding: 18px;
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    .options label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .match-grid div {
+      padding: 8px;
+      background: #eef2f7;
+    }
+
+    .feedback-note {
+      font-size: 14px;
+      color: #444;
+      margin-top: 6px;
+    }
+
+    .top-controls {
+      position: sticky;
+      top: 0;
+      background: white;
+      border: 1px solid #d6dde7;
+      padding: 12px;
+      z-index: 10;
+      margin-bottom: 18px;
+    }
+
+    .summary-list {
+      text-align: left;
+      max-width: 800px;
+      margin: 12px auto;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Python Dictionaries and Sets</h1>
+    <p>Interactive Scholarship Practice: Lookup, membership, duplicates, complexity, and correct data structure choice</p>
+  </header>
+
+  <main>
+    <div class="top-controls">
+      <button onclick="checkAll()">Check All Answers</button>
+      <button onclick="resetAll()">Reset Activity</button>
+      <button onclick="showAnswers()">Show Answers</button>
+      <div id="finalScore" class="score-box" style="display:none;"></div>
+    </div>
+
+    <section>
+      <h2>Quick Revision</h2>
+
+      <p><strong>List:</strong> ordered, allows duplicates, good for sorting and processing items.</p>
+      <p><strong>Dictionary:</strong> key-value pairs, keys must be unique, average key lookup is <strong>O(1)</strong>.</p>
+      <p><strong>Set:</strong> unique values only, good for fast membership checking, average membership check is <strong>O(1)</strong>.</p>
+
+      <pre>
+List:        ["Alice", "Ben", "Alice"]
+Dictionary:  {"Alice": 82, "Ben": 75}
+Set:         {"Alice", "Ben", "Charlie"}</pre>
+    </section>
+
+    <section>
+      <h2>Part A: Fill in the blanks</h2>
+
+      <div class="question" data-answer='{"q1":"{}"}'>
+        <div class="question-number">Q1</div>
+        <p>Complete the code to create an empty dictionary.</p>
+        <pre>marks = <input id="q1" type="text" class="small-input"></pre>
+        <div id="r-q1" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q2":"set()"}'>
+        <div class="question-number">Q2</div>
+        <p>Complete the code to create an empty set.</p>
+        <pre>names = <input id="q2" type="text" class="small-input"></pre>
+        <div id="r-q2" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q3":"Alice"}'>
+        <div class="question-number">Q3</div>
+        <p>What is the key in this dictionary item?</p>
+        <pre>{"Alice": 82}</pre>
+        <input id="q3" type="text">
+        <div id="r-q3" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q4":"82"}'>
+        <div class="question-number">Q4</div>
+        <p>What is the value in this dictionary item?</p>
+        <pre>{"Alice": 82}</pre>
+        <input id="q4" type="text">
+        <div id="r-q4" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q5":"marks[\"Ben\"]"}'>
+        <div class="question-number">Q5</div>
+        <p>Complete the code to print Ben's mark.</p>
+        <pre>
+marks = {"Alice": 82, "Ben": 75, "Charlie": 91}
+print(<input id="q5" type="text">)</pre>
+        <div id="r-q5" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q6":"in"}'>
+        <div class="question-number">Q6</div>
+        <p>Complete the code to check whether "David" exists as a key.</p>
+        <pre>
+if "David" <input id="q6" type="text" class="small-input"> marks:
+    print("Found")</pre>
+        <div id="r-q6" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q7":"add"}'>
+        <div class="question-number">Q7</div>
+        <p>Complete the set method to add "Emma".</p>
+        <pre>
+students = {"Alice", "Ben"}
+students.<input id="q7" type="text" class="small-input">("Emma")</pre>
+        <div id="r-q7" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q8":"items"}'>
+        <div class="question-number">Q8</div>
+        <p>Complete the method to loop through keys and values.</p>
+        <pre>
+for name, mark in marks.<input id="q8" type="text" class="small-input">():
+    print(name, mark)</pre>
+        <div id="r-q8" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q9":"O(1)"}'>
+        <div class="question-number">Q9</div>
+        <p>Average complexity of dictionary key lookup is:</p>
+        <input id="q9" type="text">
+        <div id="r-q9" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q10":"O(n)"}'>
+        <div class="question-number">Q10</div>
+        <p>Complexity of looping through all items in a dictionary is:</p>
+        <input id="q10" type="text">
+        <div id="r-q10" class="result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part B: Multiple choice</h2>
+
+      <div class="question" data-answer='{"q11":"dictionary"}'>
+        <div class="question-number">Q11</div>
+        <p>Which structure is best for finding a student's mark using their name?</p>
+        <div class="options">
+          <label><input type="radio" name="q11" value="list"> List</label>
+          <label><input type="radio" name="q11" value="dictionary"> Dictionary</label>
+          <label><input type="radio" name="q11" value="set"> Set</label>
+        </div>
+        <div id="r-q11" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q12":"set"}'>
+        <div class="question-number">Q12</div>
+        <p>Which structure is best for checking whether a username already exists?</p>
+        <div class="options">
+          <label><input type="radio" name="q12" value="list"> List</label>
+          <label><input type="radio" name="q12" value="dictionary"> Dictionary</label>
+          <label><input type="radio" name="q12" value="set"> Set</label>
+        </div>
+        <div id="r-q12" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q13":"list"}'>
+        <div class="question-number">Q13</div>
+        <p>Which structure is best when order matters and duplicates are allowed?</p>
+        <div class="options">
+          <label><input type="radio" name="q13" value="list"> List</label>
+          <label><input type="radio" name="q13" value="dictionary"> Dictionary</label>
+          <label><input type="radio" name="q13" value="set"> Set</label>
+        </div>
+        <div id="r-q13" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q14":"list"}'>
+        <div class="question-number">Q14</div>
+        <p>Which structure is usually best for sorting numbers into ascending order?</p>
+        <div class="options">
+          <label><input type="radio" name="q14" value="list"> List</label>
+          <label><input type="radio" name="q14" value="dictionary"> Dictionary</label>
+          <label><input type="radio" name="q14" value="set"> Set</label>
+        </div>
+        <div id="r-q14" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q15":"binary"}'>
+        <div class="question-number">Q15</div>
+        <p>Which search method requires sorted data?</p>
+        <div class="options">
+          <label><input type="radio" name="q15" value="linear"> Linear search</label>
+          <label><input type="radio" name="q15" value="binary"> Binary search</label>
+          <label><input type="radio" name="q15" value="dictionary"> Dictionary lookup</label>
+        </div>
+        <div id="r-q15" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q16":"set"}'>
+        <div class="question-number">Q16</div>
+        <p>Which structure automatically removes duplicate values?</p>
+        <div class="options">
+          <label><input type="radio" name="q16" value="list"> List</label>
+          <label><input type="radio" name="q16" value="dictionary"> Dictionary</label>
+          <label><input type="radio" name="q16" value="set"> Set</label>
+        </div>
+        <div id="r-q16" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q17":"keys"}'>
+        <div class="question-number">Q17</div>
+        <p>In a dictionary, which part must be unique?</p>
+        <div class="options">
+          <label><input type="radio" name="q17" value="keys"> Keys</label>
+          <label><input type="radio" name="q17" value="values"> Values</label>
+          <label><input type="radio" name="q17" value="both"> Both keys and values</label>
+        </div>
+        <div id="r-q17" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q18":"membership"}'>
+        <div class="question-number">Q18</div>
+        <p>A set is mainly useful for fast:</p>
+        <div class="options">
+          <label><input type="radio" name="q18" value="sorting"> Sorting</label>
+          <label><input type="radio" name="q18" value="membership"> Membership checking</label>
+          <label><input type="radio" name="q18" value="indexing"> Indexing by position</label>
+        </div>
+        <div id="r-q18" class="result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part C: Correct or Incorrect</h2>
+
+      <div class="question" data-answer='{"q19":"correct"}'>
+        <div class="question-number">Q19</div>
+        <p>A list can contain duplicate values.</p>
+        <select id="q19">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q19" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q20":"incorrect"}'>
+        <div class="question-number">Q20</div>
+        <p>A set keeps duplicate values.</p>
+        <select id="q20">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q20" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q21":"correct"}'>
+        <div class="question-number">Q21</div>
+        <p>A dictionary stores data as key-value pairs.</p>
+        <select id="q21">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q21" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q22":"incorrect"}'>
+        <div class="question-number">Q22</div>
+        <p>Binary search works correctly on any unsorted list.</p>
+        <select id="q22">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q22" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q23":"correct"}'>
+        <div class="question-number">Q23</div>
+        <p>Dictionary lookup by key is average O(1).</p>
+        <select id="q23">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q23" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q24":"incorrect"}'>
+        <div class="question-number">Q24</div>
+        <p>Looping through every item in a dictionary is O(1).</p>
+        <select id="q24">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q24" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q25":"correct"}'>
+        <div class="question-number">Q25</div>
+        <p>A set is useful for removing duplicates from a list.</p>
+        <select id="q25">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q25" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q26":"incorrect"}'>
+        <div class="question-number">Q26</div>
+        <p>A dictionary is the best structure for sorting a list into ascending order.</p>
+        <select id="q26">
+          <option value="">Choose</option>
+          <option value="correct">Correct</option>
+          <option value="incorrect">Incorrect</option>
+        </select>
+        <div id="r-q26" class="result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part D: Match the columns</h2>
+      <p>Choose the correct meaning for each term.</p>
+
+      <div class="question" data-answer='{"q27":"ordered"}'>
+        <div class="question-number">Q27</div>
+        <div class="match-grid">
+          <div><strong>List</strong></div>
+          <select id="q27">
+            <option value="">Choose</option>
+            <option value="keyvalue">Key-value lookup</option>
+            <option value="unique">Unique values only</option>
+            <option value="ordered">Ordered collection, duplicates allowed</option>
+          </select>
+        </div>
+        <div id="r-q27" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q28":"keyvalue"}'>
+        <div class="question-number">Q28</div>
+        <div class="match-grid">
+          <div><strong>Dictionary</strong></div>
+          <select id="q28">
+            <option value="">Choose</option>
+            <option value="keyvalue">Key-value lookup</option>
+            <option value="unique">Unique values only</option>
+            <option value="sortedonly">Works only on sorted data</option>
+          </select>
+        </div>
+        <div id="r-q28" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q29":"unique"}'>
+        <div class="question-number">Q29</div>
+        <div class="match-grid">
+          <div><strong>Set</strong></div>
+          <select id="q29">
+            <option value="">Choose</option>
+            <option value="keyvalue">Key-value lookup</option>
+            <option value="unique">Unique values only</option>
+            <option value="ordered">Ordered collection, duplicates allowed</option>
+          </select>
+        </div>
+        <div id="r-q29" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q30":"sortedonly"}'>
+        <div class="question-number">Q30</div>
+        <div class="match-grid">
+          <div><strong>Binary search</strong></div>
+          <select id="q30">
+            <option value="">Choose</option>
+            <option value="keyvalue">Key-value lookup</option>
+            <option value="sortedonly">Works only on sorted data</option>
+            <option value="unique">Unique values only</option>
+          </select>
+        </div>
+        <div id="r-q30" class="result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part E: Complete the code</h2>
+
+      <div class="question" data-answer='{"q31":"marks[\"Emma\"] = 88"}'>
+        <div class="question-number">Q31</div>
+        <p>Write one line of code to add Emma with mark 88.</p>
+        <pre>
+marks = {"Alice": 82, "Ben": 75}
+<input id="q31" type="text" style="width:420px;"></pre>
+        <div id="r-q31" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q32":"valid_ids.add(\"S104\")"}'>
+        <div class="question-number">Q32</div>
+        <p>Write one line of code to add "S104" to the set.</p>
+        <pre>
+valid_ids = {"S101", "S102", "S103"}
+<input id="q32" type="text" style="width:420px;"></pre>
+        <div id="r-q32" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q33":"set(numbers)"}'>
+        <div class="question-number">Q33</div>
+        <p>Complete the code to remove duplicates from the list.</p>
+        <pre>
+numbers = [4, 7, 4, 9, 7, 2]
+unique_numbers = <input id="q33" type="text"></pre>
+        <div id="r-q33" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q34":"name in marks"}'>
+        <div class="question-number">Q34</div>
+        <p>Complete the condition to check whether the name exists as a key.</p>
+        <pre>
+name = "Alice"
+
+if <input id="q34" type="text">:
+    print(marks[name])</pre>
+        <div id="r-q34" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q35":"students[\"S103\"]"}'>
+        <div class="question-number">Q35</div>
+        <p>Complete the code to get the record for student ID "S103".</p>
+        <pre>
+students = {
+    "S101": ["Alice", 82],
+    "S102": ["Ben", 75],
+    "S103": ["Charlie", 91]
+}
+
+print(<input id="q35" type="text">)</pre>
+        <div id="r-q35" class="result"></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part F: Exam-style decision questions</h2>
+
+      <div class="question" data-answer='{"q36":"dictionary"}'>
+        <div class="question-number">Q36</div>
+        <p>A program frequently searches for a student record using a unique student ID. What structure is best?</p>
+        <select id="q36">
+          <option value="">Choose</option>
+          <option value="list">List</option>
+          <option value="dictionary">Dictionary</option>
+          <option value="set">Set</option>
+        </select>
+        <div id="r-q36" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q37":"set"}'>
+        <div class="question-number">Q37</div>
+        <p>A program only needs to check whether an ID is valid. No extra data needs to be returned. What structure is best?</p>
+        <select id="q37">
+          <option value="">Choose</option>
+          <option value="list">List</option>
+          <option value="dictionary">Dictionary</option>
+          <option value="set">Set</option>
+        </select>
+        <div id="r-q37" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q38":"list"}'>
+        <div class="question-number">Q38</div>
+        <p>A program needs to sort scores from lowest to highest and allow duplicate scores. What structure is best?</p>
+        <select id="q38">
+          <option value="">Choose</option>
+          <option value="list">List</option>
+          <option value="dictionary">Dictionary</option>
+          <option value="set">Set</option>
+        </select>
+        <div id="r-q38" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q39":"dictionary"}'>
+        <div class="question-number">Q39</div>
+        <p>Which structure gives average O(1) lookup when searching by a key such as product code?</p>
+        <select id="q39">
+          <option value="">Choose</option>
+          <option value="list">List</option>
+          <option value="dictionary">Dictionary</option>
+          <option value="binary">Binary search</option>
+        </select>
+        <div id="r-q39" class="result"></div>
+      </div>
+
+      <div class="question" data-answer='{"q40":"list"}'>
+        <div class="question-number">Q40</div>
+        <p>A question asks students to improve a sorting algorithm. Which structure/approach is most suitable?</p>
+        <select id="q40">
+          <option value="">Choose</option>
+          <option value="dictionary">Use a dictionary</option>
+          <option value="set">Use a set</option>
+          <option value="list">Use a better list sorting algorithm</option>
+        </select>
+        <div id="r-q40" class="result"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Python Dictionaries and Sets Interactive Practice
+  </footer>
+
+  <script>
+    function normalise(text) {
+      return text
+        .trim()
+        .replace(/\s+/g, "")
+        .replace(/'/g, '"')
+        .toLowerCase();
+    }
+
+    function getStudentAnswer(id) {
+      const element = document.getElementById(id);
+
+      if (!element) {
+        const radio = document.querySelector(`input[name="${id}"]:checked`);
+        return radio ? radio.value : "";
+      }
+
+      return element.value;
+    }
+
+    function setResult(id, isCorrect, correctAnswer, unanswered=false) {
+      const resultBox = document.getElementById("r-" + id);
+      const questionInput = document.getElementById(id);
+
+      resultBox.style.display = "block";
+      resultBox.className = "result";
+
+      if (unanswered) {
+        resultBox.classList.add("unanswered");
+        resultBox.innerHTML = "Not answered yet.";
+      } else if (isCorrect) {
+        resultBox.classList.add("correct");
+        resultBox.innerHTML = "Correct";
+      } else {
+        resultBox.classList.add("wrong");
+        resultBox.innerHTML = "Incorrect. Try again. Correct answer: <code>" + correctAnswer + "</code>";
+      }
+
+      if (questionInput) {
+        questionInput.classList.remove("correct", "wrong");
+
+        if (!unanswered) {
+          questionInput.classList.add(isCorrect ? "correct" : "wrong");
+        }
+      }
+    }
+
+    function checkAll() {
+      const questions = document.querySelectorAll(".question");
+      let total = 0;
+      let correct = 0;
+      let unanswered = 0;
+      let wrongList = [];
+
+      questions.forEach(question => {
+        const answerData = JSON.parse(question.getAttribute("data-answer"));
+        const id = Object.keys(answerData)[0];
+        const correctAnswer = answerData[id];
+
+        total++;
+
+        const studentAnswer = getStudentAnswer(id);
+
+        if (studentAnswer.trim() === "") {
+          unanswered++;
+          setResult(id, false, correctAnswer, true);
+          return;
+        }
+
+        const isCorrect = normalise(studentAnswer) === normalise(correctAnswer);
+
+        if (isCorrect) {
+          correct++;
+        } else {
+          wrongList.push(id.toUpperCase());
+        }
+
+        setResult(id, isCorrect, correctAnswer);
+      });
+
+      const percent = Math.round((correct / total) * 100);
+
+      const finalScore = document.getElementById("finalScore");
+      finalScore.style.display = "block";
+
+      let gradeMessage = "";
+
+      if (percent >= 85) {
+        gradeMessage = "Excellent understanding.";
+      } else if (percent >= 70) {
+        gradeMessage = "Good understanding, but review the incorrect answers.";
+      } else if (percent >= 50) {
+        gradeMessage = "Basic understanding. Corrections are needed.";
+      } else {
+        gradeMessage = "Needs more practice with dictionaries, sets, and complexity.";
+      }
+
+      finalScore.innerHTML = `
+        <strong>Score:</strong> ${correct} / ${total} (${percent}%)
+        <br>
+        <strong>Unanswered:</strong> ${unanswered}
+        <br>
+        <strong>Result:</strong> ${gradeMessage}
+        <div class="summary-list">
+          ${wrongList.length > 0 ? "<strong>Questions to correct:</strong> " + wrongList.join(", ") : "<strong>All answered questions are correct.</strong>"}
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showAnswers() {
+      const questions = document.querySelectorAll(".question");
+
+      questions.forEach(question => {
+        const answerData = JSON.parse(question.getAttribute("data-answer"));
+        const id = Object.keys(answerData)[0];
+        const correctAnswer = answerData[id];
+
+        const resultBox = document.getElementById("r-" + id);
+        resultBox.style.display = "block";
+        resultBox.className = "result correct";
+        resultBox.innerHTML = "Answer: <code>" + correctAnswer + "</code>";
+      });
+    }
+
+    function resetAll() {
+      const inputs = document.querySelectorAll("input[type='text'], select");
+
+      inputs.forEach(input => {
+        input.value = "";
+        input.classList.remove("correct", "wrong");
+      });
+
+      const radios = document.querySelectorAll("input[type='radio']");
+      radios.forEach(radio => {
+        radio.checked = false;
+      });
+
+      const results = document.querySelectorAll(".result");
+      results.forEach(result => {
+        result.style.display = "none";
+        result.innerHTML = "";
+        result.className = "result";
+      });
+
+      const finalScore = document.getElementById("finalScore");
+      finalScore.style.display = "none";
+      finalScore.innerHTML = "";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
